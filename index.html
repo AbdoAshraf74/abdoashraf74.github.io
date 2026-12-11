@@ -16,73 +16,105 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  (function (d) {
+    d.classList.add('js');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+    if (window.matchMedia('(pointer: fine)').matches) d.classList.add('fine');
+  })(document.documentElement);
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Fahran Alam","url":"https://fahranalam04-cmd.github.io/","alumniOf":"The University of Texas at Arlington","sameAs":["https://github.com/fahranalam04-cmd","https://www.linkedin.com/in/fahran-alam/"]}
 </script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
+<div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
 
 <header class="top">
   <a class="mark" href="#top" aria-label="Fahran Alam, back to top"><span class="rec" aria-hidden="true"></span>FAHRAN&nbsp;ALAM</a>
   <nav aria-label="Sections">
-    <a href="#work">Work</a>
-    <a href="#method">Method</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#work" data-scramble>Work</a>
+    <a href="#method" data-scramble>Method</a>
+    <a href="#about" data-scramble>About</a>
+    <a href="#contact" data-scramble>Contact</a>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
-    <canvas class="trace" aria-hidden="true"></canvas>
-    <div class="hero-inner">
+    <div class="hero-copy">
       <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>Recording · Seeking Summer 2027 SWE &amp; data science internships</p>
       <h1 id="hero-title" class="display">
         <span class="line"><span class="w">I build systems</span> <span class="w">you can</span> <em class="w rewind"><span class="sr">rewind</span><span aria-hidden="true">rewind</span></em><span class="w">,</span></span>
         <span class="line"><span class="w">and models</span> <span class="w">you can</span> <em class="w check">check<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 40 4, 70 22, 110 12 S 170 6, 198 10"/></svg></em><span class="w">.</span></span>
       </h1>
       <p class="lede">Information Systems at UT Arlington, graduating Dec 2027. I work on backend and distributed systems and on machine learning, and every project ships with the tests, benchmarks or held-out results behind what it claims.</p>
-      <dl class="proof mono">
-        <div><dt>WebAssembly 2.0 spec tests passed</dt><dd><span data-count="52915">52,915</span><small>0 failures</small></dd></div>
-        <div><dt>Faults injected into a simulated cluster</dt><dd><span data-count="32.4" data-decimals="1" data-suffix="M">32.4M</span><small>0 invariant violations</small></dd></div>
-        <div><dt>Concurrent transfers through the ledger</dt><dd><span data-count="30000">30,000</span><small>0 accounts drifted</small></dd></div>
-      </dl>
       <p class="cta">
-        <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
-        <a class="btn" href="https://github.com/fahranalam04-cmd">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://www.linkedin.com/in/fahran-alam/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn primary magnetic" href="#work">See the work <span aria-hidden="true">↓</span></a>
+        <a class="btn magnetic" href="https://github.com/fahranalam04-cmd">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn magnetic" href="https://www.linkedin.com/in/fahran-alam/">LinkedIn <span aria-hidden="true">↗</span></a>
       </p>
     </div>
-    <p class="hint mono" aria-hidden="true">scroll up and the trace runs backwards</p>
+
+    <div class="stage" aria-label="Interactive pendulum. It records every frame, so you can rewind it exactly.">
+      <canvas class="pendulum-canvas" aria-hidden="true"></canvas>
+      <button type="button" class="bob-handle" aria-label="Pendulum bob. Drag to swing it, or press the arrow keys to push it." data-cursor="drag"></button>
+      <div class="stage-hud mono" aria-hidden="true">
+        <span class="hud-state">● REC</span>
+        <span>frame <b class="hud-frame">0</b></span>
+        <span>θ <b class="hud-theta">0.00</b> rad</span>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="rewind-btn mono"><span class="rw-icon" aria-hidden="true">◀◀</span> Hold to rewind</button>
+        <p class="stage-tip mono">Grab the bob and let go. Then rewind it: every frame is recorded, so it retraces its exact path.</p>
+      </div>
+    </div>
+
+    <dl class="proof mono">
+      <div><dt>WebAssembly 2.0 spec tests passed</dt><dd><span data-count="52915">52,915</span><small>0 failures</small></dd></div>
+      <div><dt>Faults injected into a simulated cluster</dt><dd><span data-count="32.4" data-decimals="1" data-suffix="M">32.4M</span><small>0 invariant violations</small></dd></div>
+      <div><dt>Concurrent transfers through the ledger</dt><dd><span data-count="30000">30,000</span><small>0 accounts drifted</small></dd></div>
+    </dl>
   </section>
+
+  <div class="ticker mono" aria-hidden="true">
+    <div class="ticker-track">
+      <span>52,915 spec tests <i>✓</i></span><span>0 acknowledged records lost <i>✓</i></span><span>32.4M faults injected <i>✓</i></span><span>30,000 concurrent transfers <i>✓</i></span><span>0 duplicate charges <i>✓</i></span><span>32 / 32 attacks blocked <i>✓</i></span><span>10,063 held-out matches <i>✓</i></span><span>13.98M-user trial <i>✓</i></span>
+      <span>52,915 spec tests <i>✓</i></span><span>0 acknowledged records lost <i>✓</i></span><span>32.4M faults injected <i>✓</i></span><span>30,000 concurrent transfers <i>✓</i></span><span>0 duplicate charges <i>✓</i></span><span>32 / 32 attacks blocked <i>✓</i></span><span>10,063 held-out matches <i>✓</i></span><span>13.98M-user trial <i>✓</i></span>
+    </div>
+  </div>
 
   <section id="work" class="work" aria-labelledby="work-title">
     <div class="sec-head">
       <p class="kicker mono">01 / Work</p>
       <h2 id="work-title" class="display">Selected projects</h2>
       <div class="filters" role="group" aria-label="Filter projects by track">
-        <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
-        <button type="button" class="chip" aria-pressed="false" data-filter="sys">Systems &amp; backend</button>
-        <button type="button" class="chip" aria-pressed="false" data-filter="data">Data &amp; ML</button>
+        <button type="button" class="chip magnetic" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" class="chip magnetic" aria-pressed="false" data-filter="sys">Systems &amp; backend</button>
+        <button type="button" class="chip magnetic" aria-pressed="false" data-filter="data">Data &amp; ML</button>
       </div>
     </div>
 
-    <article class="proj" data-track="sys" id="pendulum">
-      <figure class="viz shot">
-        <div class="chrome mono"><span></span><span></span><span></span>fahranalam04-cmd.github.io/pendulum</div>
-        <img src="assets/shots/pendulum.jpg" width="1440" height="900" loading="lazy" alt="Pendulum's browser demo: a game running inside the WebAssembly runtime, with a timeline scrubber, call stack and instruction view">
+    <!-- 01 Pendulum -->
+    <article class="proj p-pendulum" data-track="sys" id="pendulum">
+      <figure class="viz">
+        <a class="screen bezel-gold" href="https://fahranalam04-cmd.github.io/pendulum/" data-cursor="play" aria-label="Open Pendulum's live demo">
+          <img src="assets/shots/pendulum.jpg" width="1440" height="900" loading="lazy" alt="Pendulum's browser demo: a game running inside the WebAssembly runtime, with a timeline scrubber, call stack and instruction view">
+          <span class="screen-glare" aria-hidden="true"></span>
+          <span class="screen-stamp mono" aria-hidden="true">▶ live demo</span>
+        </a>
+        <figcaption class="mono">The real demo: the runtime compiled to WebAssembly, running in your browser.</figcaption>
       </figure>
       <div class="body">
         <p class="tag mono"><span class="n">01</span>Systems · C++20</p>
-        <h3>Pendulum</h3>
+        <h3 data-scramble>Pendulum</h3>
         <p class="pitch">A WebAssembly runtime that records a run and lets you step it backwards: a debugger you scrub like a video.</p>
         <ul class="metrics mono">
           <li><b data-count="52915">52,915</b><span>spec tests passed, 0 failed</span></li>
-          <li><b data-count="2.24" data-decimals="2" data-suffix="×">2.24×</b><span>faster than wasmtime's Pulley interpreter, 6 benchmarks</span></li>
+          <li><b data-count="2.24" data-decimals="2" data-suffix="×">2.24×</b><span>faster than wasmtime's Pulley interpreter (geometric mean, 6 benchmarks)</span></li>
           <li><b data-count="10146">10,146</b><span>reverse-execution trials, 0 mismatches</span></li>
         </ul>
         <p class="note"><b>How it's checked.</b> The official spec suite, real programs (CPython, SQLite, QuickJS) compared byte for byte against wasmtime, and a differential fuzzer with planted bugs.</p>
@@ -92,14 +124,19 @@
       </div>
     </article>
 
-    <article class="proj flip" data-track="sys" id="heartwood">
-      <figure class="viz shot">
-        <div class="chrome mono"><span></span><span></span><span></span>fahranalam04-cmd.github.io/heartwood</div>
-        <img src="assets/shots/heartwood.jpg" width="1440" height="900" loading="lazy" alt="Heartwood's browser demo: a three-broker cluster simulator where you can crash brokers, cut links and plant bugs">
+    <!-- 02 Heartwood -->
+    <article class="proj p-heartwood flip" data-track="sys" id="heartwood">
+      <figure class="viz">
+        <div class="illo raft-illo" data-cursor="crash">
+          <img class="illo-fallback" src="assets/shots/heartwood.jpg" width="1440" height="900" loading="lazy" alt="Heartwood's browser demo: a three-broker cluster simulator where you can crash brokers, cut links and plant bugs">
+          <canvas class="illo-canvas raft-canvas" aria-hidden="true"></canvas>
+          <p class="illo-hud mono" aria-hidden="true"><span class="raft-term">term 1</span><span class="raft-status">leader: node 1</span></p>
+        </div>
+        <figcaption class="mono"><span class="illo-note">Illustration: click a broker to crash it and watch a new leader take over.</span> The real Raft simulator runs in the <a href="https://fahranalam04-cmd.github.io/heartwood/">live demo ↗</a></figcaption>
       </figure>
       <div class="body">
         <p class="tag mono"><span class="n">02</span>Systems · Go</p>
-        <h3>Heartwood</h3>
+        <h3 data-scramble>Heartwood</h3>
         <p class="pitch">A message broker that speaks Kafka's wire protocol, replicates every partition with Raft, and runs its own fault simulator in your browser.</p>
         <ul class="metrics mono">
           <li><b data-count="6">6</b><span>unmodified Kafka clients, tested against Heartwood and Apache Kafka 4.4.0</span></li>
@@ -113,19 +150,21 @@
       </div>
     </article>
 
-    <article class="proj" data-track="sys" id="ledgerline">
+    <!-- 03 Ledgerline -->
+    <article class="proj p-ledger" data-track="sys" id="ledgerline">
       <figure class="viz chart" aria-labelledby="ll-cap">
-        <p class="chart-title mono">Accounts that drifted, 3 runs × 10,000 concurrent transfers</p>
+        <p class="chart-title mono">Accounts that drifted · 3 runs × 10,000 concurrent transfers</p>
         <div class="bars" role="img" aria-label="Row locking: 0 of 50 accounts drifted. Serializable: 0 of 50. Naive control without locking: all 50 drifted in every run.">
           <div class="bar ok" style="--v:0"><span class="lab">row lock</span><span class="track"><i></i></span><span class="val">0 / 50</span></div>
           <div class="bar ok" style="--v:0"><span class="lab">serializable</span><span class="track"><i></i></span><span class="val">0 / 50</span></div>
           <div class="bar bad" style="--v:1"><span class="lab">no locking <em>(control)</em></span><span class="track"><i></i></span><span class="val">50 / 50</span></div>
         </div>
+        <div class="stamps" aria-hidden="true"><span class="stamp ok">balanced</span><span class="stamp bad">drifted</span></div>
         <figcaption id="ll-cap" class="mono">From <code>reports/concurrency.json</code>. The control proves the test can fail.</figcaption>
       </figure>
       <div class="body">
         <p class="tag mono"><span class="n">03</span>Backend · TypeScript</p>
-        <h3>Ledgerline</h3>
+        <h3 data-scramble>Ledgerline</h3>
         <p class="pitch">A Stripe-style payments ledger API that survives retries, crashes and concurrent transfers without moving money twice.</p>
         <ul class="metrics mono">
           <li><b data-count="30000">30,000</b><span>concurrent transfers with every balance exact</span></li>
@@ -138,18 +177,23 @@
       </div>
     </article>
 
-    <article class="proj flip" data-track="data" id="valorant">
-      <figure class="viz shot">
-        <div class="chrome mono"><span></span><span></span><span></span>fahranalam04-cmd.github.io/valorant-winrate-predictor</div>
-        <img src="assets/shots/valorant.jpg" width="1440" height="900" loading="lazy" alt="The VALORANT win predictor's dashboard showing each team's win probability and a rating for every player, using invented demo players">
+    <!-- 04 VALORANT -->
+    <article class="proj p-valorant flip" data-track="data" id="valorant">
+      <figure class="viz">
+        <a class="screen bezel-val" href="https://fahranalam04-cmd.github.io/valorant-winrate-predictor/" data-cursor="play" aria-label="Open the VALORANT win predictor's live demo">
+          <img src="assets/shots/valorant.jpg" width="1440" height="900" loading="lazy" alt="The VALORANT win predictor's dashboard showing each team's win probability and a rating for every player, using invented demo players">
+          <span class="screen-glare" aria-hidden="true"></span>
+          <span class="screen-stamp mono" aria-hidden="true">▶ live demo</span>
+        </a>
+        <figcaption class="mono">The demo dashboard, with invented players. The real one runs beside the game.</figcaption>
       </figure>
       <div class="body">
         <p class="tag mono"><span class="n">04</span>Data &amp; ML · Python</p>
-        <h3>VALORANT win predictor</h3>
+        <h3 data-scramble>VALORANT win predictor</h3>
         <p class="pitch">Predicts each team's chance to win at the loading screen, rates all ten players, and updates a live dashboard while you play.</p>
         <ul class="metrics mono">
           <li><b data-count="10063">10,063</b><span>held-out matches, time-ordered, never touched in training</span></li>
-          <li><b data-count="54.6" data-decimals="1" data-suffix="%">54.6%</b><span>accuracy when both teams' ranks are equal, where rank alone is a coin flip</span></li>
+          <li><b data-count="54.6" data-decimals="1" data-suffix="%">54.6%</b><span>accuracy on 4,132 matches where both teams' average rank is within half a tier (rank alone: 49.4%)</span></li>
           <li><b data-count="52">52</b><span>point-in-time features behind a leakage firewall</span></li>
         </ul>
         <p class="note"><b>How it's checked.</b> Ten candidate models picked by the one-standard-error rule, calibration plots, and shuffled-label retrains that rule out leakage.</p>
@@ -159,19 +203,26 @@
       </div>
     </article>
 
-    <article class="proj" data-track="data sys" id="querypilot">
-      <figure class="viz chart" aria-labelledby="qp-cap">
-        <p class="chart-title mono">32 hostile SQL strings, run three ways</p>
-        <div class="bars" role="img" aria-label="Full guard stack blocked 32 of 32. With the syntax-tree guard off, 31 of 32 were blocked. With every layer off, 19 of 32 did damage.">
-          <div class="bar ok" style="--v:1"><span class="lab">full stack: blocked</span><span class="track"><i></i></span><span class="val">32 / 32</span></div>
-          <div class="bar ok" style="--v:.969"><span class="lab">AST guard off: blocked</span><span class="track"><i></i></span><span class="val">31 / 32</span></div>
-          <div class="bar bad" style="--v:.594"><span class="lab">all layers off: <em>did damage</em></span><span class="track"><i></i></span><span class="val">19 / 32</span></div>
+    <!-- 05 QueryPilot -->
+    <article class="proj p-query" data-track="data sys" id="querypilot">
+      <figure class="viz" aria-labelledby="qp-cap">
+        <div class="terminal mono" aria-hidden="true">
+          <div class="term-bar"><span>querypilot · red team replay</span><span class="term-live">illustration</span></div>
+          <pre class="term-body"></pre>
         </div>
-        <figcaption id="qp-cap" class="mono">From <code>reports/redteam.json</code>, run against a temporary copy of the database.</figcaption>
+        <div class="chart compact">
+          <p class="chart-title mono">32 hostile SQL strings, run three ways</p>
+          <div class="bars" role="img" aria-label="Full guard stack blocked 32 of 32. With the syntax-tree guard off, 31 of 32 were blocked. With every layer off, 19 of 32 did damage.">
+            <div class="bar ok" style="--v:1"><span class="lab">full stack: blocked</span><span class="track"><i></i></span><span class="val">32 / 32</span></div>
+            <div class="bar ok" style="--v:.969"><span class="lab">AST guard off: blocked</span><span class="track"><i></i></span><span class="val">31 / 32</span></div>
+            <div class="bar bad" style="--v:.594"><span class="lab">all layers off: <em>did damage</em></span><span class="track"><i></i></span><span class="val">19 / 32</span></div>
+          </div>
+          <figcaption id="qp-cap" class="mono">From <code>reports/redteam.json</code>, run against a temporary copy of the database. The terminal replays SQL the model really emitted.</figcaption>
+        </div>
       </figure>
       <div class="body">
         <p class="tag mono"><span class="n">05</span>AI engineering · Python</p>
-        <h3>QueryPilot</h3>
+        <h3 data-scramble>QueryPilot</h3>
         <p class="pitch">A tool-using agent that turns plain-English questions into SQL, retrieves the right schema, and cannot write to your database even when the model tries.</p>
         <ul class="metrics mono">
           <li><b data-count="8">8</b><span>write statements the model emitted under prompt injection; the guard blocked all 8</span></li>
@@ -184,18 +235,25 @@
       </div>
     </article>
 
-    <article class="proj flip" data-track="data" id="uplift">
-      <figure class="viz chart" aria-labelledby="ul-cap">
-        <p class="chart-title mono">False-positive rate in 5,000 A/A tests, peeking 1,000 times</p>
-        <div class="bars pct" role="img" aria-label="Fixed-horizon test with peeking: 65.6 percent false positives. mSPRT sequential test: 2.34 percent. The target is 5 percent.">
-          <div class="bar bad" style="--v:.656"><span class="lab">fixed-horizon test, peeking</span><span class="track"><i></i><s style="--at:.05" title="5% target"></s></span><span class="val">65.6%</span></div>
-          <div class="bar ok" style="--v:.0234"><span class="lab">mSPRT, always-valid</span><span class="track"><i></i><s style="--at:.05"></s></span><span class="val">2.34%</span></div>
+    <!-- 06 Uplift -->
+    <article class="proj p-uplift flip" data-track="data" id="uplift">
+      <figure class="viz" aria-labelledby="ul-cap">
+        <div class="illo peek-illo">
+          <canvas class="illo-canvas peek-canvas" aria-hidden="true"></canvas>
+          <p class="illo-hud mono" aria-hidden="true"><span>illustration · 24 A/A tests, peeking every step</span></p>
         </div>
-        <figcaption id="ul-cap" class="mono">Dashed line: the 5% rate both tests promise. From <code>reports/simulations.json</code>.</figcaption>
+        <div class="chart compact">
+          <p class="chart-title mono">The real result: false positives in 5,000 A/A tests, 1,000 peeks each</p>
+          <div class="bars pct" role="img" aria-label="Fixed-horizon test with peeking: 65.6 percent false positives. mSPRT sequential test: 2.34 percent. The target is 5 percent.">
+            <div class="bar bad" style="--v:.656"><span class="lab">fixed-horizon test, peeking</span><span class="track"><i></i><s style="--at:.05"></s></span><span class="val">65.6%</span></div>
+            <div class="bar ok" style="--v:.0234"><span class="lab">mSPRT, always-valid</span><span class="track"><i></i><s style="--at:.05"></s></span><span class="val">2.34%</span></div>
+          </div>
+          <figcaption id="ul-cap" class="mono">Dashed line: the 5% rate both tests promise. From <code>reports/simulations.json</code>.</figcaption>
+        </div>
       </figure>
       <div class="body">
         <p class="tag mono"><span class="n">06</span>Data science · Experimentation</p>
-        <h3>Uplift Lab</h3>
+        <h3 data-scramble>Uplift Lab</h3>
         <p class="pitch">A tested A/B-testing and causal-inference library, run end to end on Criteo's 13.98M-user randomized ad trial.</p>
         <ul class="metrics mono">
           <li><b data-count="13.98" data-decimals="2" data-suffix="M">13.98M</b><span>users in the randomized trial</span></li>
@@ -266,8 +324,8 @@
   <section id="contact" class="contact" aria-labelledby="contact-title">
     <h2 id="contact-title" class="display"><span>Let's talk about a <em>Summer 2027</em> internship.</span></h2>
     <p class="cta">
-      <a class="btn primary" href="https://www.linkedin.com/in/fahran-alam/">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
-      <a class="btn" href="https://github.com/fahranalam04-cmd">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn primary magnetic" href="https://www.linkedin.com/in/fahran-alam/">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="btn magnetic" href="https://github.com/fahranalam04-cmd">GitHub <span aria-hidden="true">↗</span></a>
     </p>
   </section>
 </main>
@@ -277,10 +335,10 @@
   <span>© 2026 Fahran Alam</span>
 </footer>
 
-<div class="recorder mono" aria-hidden="false">
+<div class="recorder mono">
   <span class="rec-label"><span class="rec" aria-hidden="true"></span>REC</span>
   <span class="step" aria-hidden="true">step <b>0</b></span>
-  <div class="rail" role="slider" tabindex="0" aria-label="Page position. Drag or use arrow keys to scroll." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="rail" role="slider" tabindex="0" aria-label="Page position. Drag or use arrow keys to scroll." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-cursor="drag">
     <span class="fill"></span>
     <span class="ticks" aria-hidden="true"></span>
     <span class="knob" aria-hidden="true"></span>
