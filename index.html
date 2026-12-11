@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fahran Alam: systems you can rewind, models you can check</title>
+<meta name="description" content="Fahran Alam, Information Systems student at UT Arlington. Backend systems, distributed systems and machine learning projects, each with the tests, benchmarks or held-out results behind its claims.">
+<meta name="theme-color" content="#0d0c0a">
+<link rel="canonical" href="https://fahranalam04-cmd.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fahran Alam: systems you can rewind, models you can check">
+<meta property="og:description" content="A WebAssembly runtime that steps backwards, a Kafka-compatible broker, a payments ledger, and ML projects measured on held-out data.">
+<meta property="og:url" content="https://fahranalam04-cmd.github.io/">
+<meta property="og:image" content="https://fahranalam04-cmd.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Fahran Alam","url":"https://fahranalam04-cmd.github.io/","alumniOf":"The University of Texas at Arlington","sameAs":["https://github.com/fahranalam04-cmd","https://www.linkedin.com/in/fahran-alam/"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Fahran Alam, back to top"><span class="rec" aria-hidden="true"></span>FAHRAN&nbsp;ALAM</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#method">Method</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="trace" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>Recording · Seeking Summer 2027 SWE &amp; data science internships</p>
+      <h1 id="hero-title" class="display">
+        <span class="line"><span class="w">I build systems</span> <span class="w">you can</span> <em class="w rewind" aria-label="rewind"><span aria-hidden="true">rewind</span></em><span class="w">,</span></span>
+        <span class="line"><span class="w">and models</span> <span class="w">you can</span> <em class="w check">check<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 40 4, 70 22, 110 12 S 170 6, 198 10"/></svg></em><span class="w">.</span></span>
+      </h1>
+      <p class="lede">Information Systems at UT Arlington, graduating Dec 2027. I work on backend and distributed systems and on machine learning, and every project ships with the tests, benchmarks or held-out results behind what it claims.</p>
+      <dl class="proof mono">
+        <div><dt>WebAssembly 2.0 spec tests passed</dt><dd><span data-count="52915">52,915</span><small>0 failures</small></dd></div>
+        <div><dt>Faults injected into a simulated cluster</dt><dd><span data-count="32.4" data-decimals="1" data-suffix="M">32.4M</span><small>0 invariant violations</small></dd></div>
+        <div><dt>Concurrent transfers through the ledger</dt><dd><span data-count="30000">30,000</span><small>0 accounts drifted</small></dd></div>
+      </dl>
+      <p class="cta">
+        <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="https://github.com/fahranalam04-cmd">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/fahran-alam/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+    <p class="hint mono" aria-hidden="true">scroll up and the trace runs backwards</p>
+  </section>
+
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="sec-head">
+      <p class="kicker mono">01 / Work</p>
+      <h2 id="work-title" class="display">Selected projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects by track">
+        <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="sys">Systems &amp; backend</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="data">Data &amp; ML</button>
+      </div>
+    </div>
+
+    <article class="proj" data-track="sys" id="pendulum">
+      <figure class="viz shot">
+        <div class="chrome mono"><span></span><span></span><span></span>fahranalam04-cmd.github.io/pendulum</div>
+        <img src="assets/shots/pendulum.jpg" width="1440" height="900" loading="lazy" alt="Pendulum's browser demo: a game running inside the WebAssembly runtime, with a timeline scrubber, call stack and instruction view">
+      </figure>
+      <div class="body">
+        <p class="tag mono"><span class="n">01</span>Systems · C++20</p>
+        <h3>Pendulum</h3>
+        <p class="pitch">A WebAssembly runtime that records a run and lets you step it backwards: a debugger you scrub like a video.</p>
+        <ul class="metrics mono">
+          <li><b data-count="52915">52,915</b><span>spec tests passed, 0 failed</span></li>
+          <li><b data-count="2.24" data-decimals="2" data-suffix="×">2.24×</b><span>faster than wasmtime's Pulley interpreter, 6 benchmarks</span></li>
+          <li><b data-count="10146">10,146</b><span>reverse-execution trials, 0 mismatches</span></li>
+        </ul>
+        <p class="note"><b>How it's checked.</b> The official spec suite, real programs (CPython, SQLite, QuickJS) compared byte for byte against wasmtime, and a differential fuzzer with planted bugs.</p>
+        <p class="note dim"><b>Limits.</b> An interpreter, not a JIT: slower than wasm3 and wasmi. Built by directing AI coding agents, as the README explains.</p>
+        <p class="links"><a href="https://fahranalam04-cmd.github.io/pendulum/">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/fahranalam04-cmd/pendulum">Source <span aria-hidden="true">↗</span></a></p>
+        <p class="stack mono">C++20 · CMake · Emscripten · Web Workers · Python · GitHub Actions</p>
+      </div>
+    </article>
+
+    <article class="proj flip" data-track="sys" id="heartwood">
+      <figure class="viz shot">
+        <div class="chrome mono"><span></span><span></span><span></span>fahranalam04-cmd.github.io/heartwood</div>
+        <img src="assets/shots/heartwood.jpg" width="1440" height="900" loading="lazy" alt="Heartwood's browser demo: a three-broker cluster simulator where you can crash brokers, cut links and plant bugs">
+      </figure>
+      <div class="body">
+        <p class="tag mono"><span class="n">02</span>Systems · Go</p>
+        <h3>Heartwood</h3>
+        <p class="pitch">A message broker that speaks Kafka's wire protocol, replicates every partition with Raft, and runs its own fault simulator in your browser.</p>
+        <ul class="metrics mono">
+          <li><b data-count="6">6</b><span>unmodified Kafka clients, tested against Heartwood and Apache Kafka 4.4.0</span></li>
+          <li><b data-count="0">0</b><span>acknowledged records lost across 30 hard broker kills</span></li>
+          <li><b data-count="32.4" data-decimals="1" data-suffix="M">32.4M</b><span>simulated faults over 40,000 seeds, 0 invariant violations</span></li>
+        </ul>
+        <p class="note"><b>How it's checked.</b> A client compatibility matrix, a deterministic simulator with planted bugs the checker must catch, and a script that fails the build if the README's numbers drift from the reports.</p>
+        <p class="note dim"><b>Limits.</b> 22 Kafka APIs, no transactions; the head-to-head benchmark is one node on one laptop. Built by directing AI coding agents, as the README explains.</p>
+        <p class="links"><a href="https://fahranalam04-cmd.github.io/heartwood/">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/fahranalam04-cmd/heartwood">Source <span aria-hidden="true">↗</span></a></p>
+        <p class="stack mono">Go · Raft · Kafka protocol · WebAssembly · Docker · Kubernetes (kind) · Prometheus</p>
+      </div>
+    </article>
+
+    <article class="proj" data-track="sys" id="ledgerline">
+      <figure class="viz chart" aria-labelledby="ll-cap">
+        <p class="chart-title mono">Accounts that drifted, 3 runs × 10,000 concurrent transfers</p>
+        <div class="bars" role="img" aria-label="Row locking: 0 of 50 accounts drifted. Serializable: 0 of 50. Naive control without locking: all 50 drifted in every run.">
+          <div class="bar ok" style="--v:0"><span class="lab">row lock</span><span class="track"><i></i></span><span class="val">0 / 50</span></div>
+          <div class="bar ok" style="--v:0"><span class="lab">serializable</span><span class="track"><i></i></span><span class="val">0 / 50</span></div>
+          <div class="bar bad" style="--v:1"><span class="lab">no locking <em>(control)</em></span><span class="track"><i></i></span><span class="val">50 / 50</span></div>
+        </div>
+        <figcaption id="ll-cap" class="mono">From <code>reports/concurrency.json</code>. The control proves the test can fail.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="tag mono"><span class="n">03</span>Backend · TypeScript</p>
+        <h3>Ledgerline</h3>
+        <p class="pitch">A Stripe-style payments ledger API that survives retries, crashes and concurrent transfers without moving money twice.</p>
+        <ul class="metrics mono">
+          <li><b data-count="30000">30,000</b><span>concurrent transfers with every balance exact</span></li>
+          <li><b data-count="0">0</b><span>duplicate charges in 100 crash-injected requests (32 without idempotency keys)</span></li>
+        </ul>
+        <p class="note"><b>How it's checked.</b> Every guarantee runs next to a negative control: the same workload with the protection switched off.</p>
+        <p class="note dim"><b>Limits.</b> One PostgreSQL on one laptop; two-legged transfers only.</p>
+        <p class="links"><a href="https://github.com/fahranalam04-cmd/ledgerline">Source <span aria-hidden="true">↗</span></a></p>
+        <p class="stack mono">TypeScript · Fastify · PostgreSQL · React · Vitest · OpenAPI</p>
+      </div>
+    </article>
+
+    <article class="proj flip" data-track="data" id="valorant">
+      <figure class="viz shot">
+        <div class="chrome mono"><span></span><span></span><span></span>fahranalam04-cmd.github.io/valorant-winrate-predictor</div>
+        <img src="assets/shots/valorant.jpg" width="1440" height="900" loading="lazy" alt="The VALORANT win predictor's dashboard showing each team's win probability and a rating for every player, using invented demo players">
+      </figure>
+      <div class="body">
+        <p class="tag mono"><span class="n">04</span>Data &amp; ML · Python</p>
+        <h3>VALORANT win predictor</h3>
+        <p class="pitch">Predicts each team's chance to win at the loading screen, rates all ten players, and updates a live dashboard while you play.</p>
+        <ul class="metrics mono">
+          <li><b data-count="10063">10,063</b><span>held-out matches, time-ordered, never touched in training</span></li>
+          <li><b data-count="54.6" data-decimals="1" data-suffix="%">54.6%</b><span>accuracy when both teams' ranks are equal, where rank alone is a coin flip</span></li>
+          <li><b data-count="52">52</b><span>point-in-time features behind a leakage firewall</span></li>
+        </ul>
+        <p class="note"><b>How it's checked.</b> Ten candidate models picked by the one-standard-error rule, calibration plots, and shuffled-label retrains that rule out leakage.</p>
+        <p class="note dim"><b>Limits.</b> Matchmaking balances teams, so the signal is modest by design (53.2% overall vs 51.5% for average rank).</p>
+        <p class="links"><a href="https://fahranalam04-cmd.github.io/valorant-winrate-predictor/">Live demo <span aria-hidden="true">↗</span></a><a href="https://github.com/fahranalam04-cmd/valorant-winrate-predictor">Source <span aria-hidden="true">↗</span></a></p>
+        <p class="stack mono">Python · SQLite · scikit-learn · LightGBM · FastAPI · WebSockets</p>
+      </div>
+    </article>
+
+    <article class="proj" data-track="data sys" id="querypilot">
+      <figure class="viz chart" aria-labelledby="qp-cap">
+        <p class="chart-title mono">32 hostile SQL strings, run three ways</p>
+        <div class="bars" role="img" aria-label="Full guard stack blocked 32 of 32. With the syntax-tree guard off, 31 of 32 were blocked. With every layer off, 19 of 32 did damage.">
+          <div class="bar ok" style="--v:1"><span class="lab">full stack: blocked</span><span class="track"><i></i></span><span class="val">32 / 32</span></div>
+          <div class="bar ok" style="--v:.969"><span class="lab">AST guard off: blocked</span><span class="track"><i></i></span><span class="val">31 / 32</span></div>
+          <div class="bar bad" style="--v:.594"><span class="lab">all layers off: <em>did damage</em></span><span class="track"><i></i></span><span class="val">19 / 32</span></div>
+        </div>
+        <figcaption id="qp-cap" class="mono">From <code>reports/redteam.json</code>, run against a temporary copy of the database.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="tag mono"><span class="n">05</span>AI engineering · Python</p>
+        <h3>QueryPilot</h3>
+        <p class="pitch">A tool-using agent that turns plain-English questions into SQL, retrieves the right schema, and cannot write to your database even when the model tries.</p>
+        <ul class="metrics mono">
+          <li><b data-count="8">8</b><span>write statements the model emitted under prompt injection; the guard blocked all 8</span></li>
+          <li><b data-count="3">3</b><span>guard layers: syntax-tree allowlist, read-only connection, SQLite authorizer</span></li>
+        </ul>
+        <p class="note"><b>How it's checked.</b> An ablation on the BIRD benchmark with bootstrap confidence intervals and McNemar tests, sealed held-out test run once.</p>
+        <p class="note dim"><b>Limits.</b> A small 1.5B local model, so absolute accuracy is modest; the results are ablation effects, not a leaderboard claim.</p>
+        <p class="links"><a href="https://github.com/fahranalam04-cmd/querypilot">Source <span aria-hidden="true">↗</span></a></p>
+        <p class="stack mono">LangGraph · MCP · FastAPI · sqlglot · PyTorch · sentence-transformers</p>
+      </div>
+    </article>
+
+    <article class="proj flip" data-track="data" id="uplift">
+      <figure class="viz chart" aria-labelledby="ul-cap">
+        <p class="chart-title mono">False-positive rate in 5,000 A/A tests, peeking 1,000 times</p>
+        <div class="bars pct" role="img" aria-label="Fixed-horizon test with peeking: 65.6 percent false positives. mSPRT sequential test: 2.34 percent. The target is 5 percent.">
+          <div class="bar bad" style="--v:.656"><span class="lab">fixed-horizon test, peeking</span><span class="track"><i></i><s style="--at:.05" title="5% target"></s></span><span class="val">65.6%</span></div>
+          <div class="bar ok" style="--v:.0234"><span class="lab">mSPRT, always-valid</span><span class="track"><i></i><s style="--at:.05"></s></span><span class="val">2.34%</span></div>
+        </div>
+        <figcaption id="ul-cap" class="mono">Dashed line: the 5% rate both tests promise. From <code>reports/simulations.json</code>.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="tag mono"><span class="n">06</span>Data science · Experimentation</p>
+        <h3>Uplift Lab</h3>
+        <p class="pitch">A tested A/B-testing and causal-inference library, run end to end on Criteo's 13.98M-user randomized ad trial.</p>
+        <ul class="metrics mono">
+          <li><b data-count="13.98" data-decimals="2" data-suffix="M">13.98M</b><span>users in the randomized trial</span></li>
+          <li><b data-count="17" data-suffix="%">17%</b><span>narrower confidence intervals with cross-fitted CUPAC</span></li>
+          <li><b data-count="25" data-suffix="–36%">25–36%</b><span>lower than the naive readout: where the adjusted estimates of visit lift landed</span></li>
+        </ul>
+        <p class="note"><b>How it's checked.</b> The library is validated against scipy, statsmodels and scikit-uplift, and A/A simulations measure each test's real false-positive rate.</p>
+        <p class="note dim"><b>Limits.</b> Uplift models did not beat a plain response model at a 30% budget; the README says so.</p>
+        <p class="links"><a href="https://github.com/fahranalam04-cmd/uplift-lab">Source <span aria-hidden="true">↗</span></a></p>
+        <p class="stack mono">Python · statsmodels · LightGBM · DuckDB · Streamlit</p>
+      </div>
+    </article>
+
+    <div class="more">
+      <h3 class="kicker mono">Also built</h3>
+      <ul class="rows">
+        <li data-track="sys">
+          <a href="https://fahranalam04-cmd.github.io/pawn-up/"><span class="r-name">Pawn Up</span><span class="r-what">Chess trainer: 22,475 puzzles in eight tiers, Maia bots, and a Go + Stockfish verification service tested on Kubernetes in CI</span><span class="r-kind mono">demo ↗</span></a>
+          <a class="r-src mono" href="https://github.com/fahranalam04-cmd/pawn-up" aria-label="Pawn Up source">src</a>
+        </li>
+        <li data-track="data">
+          <a href="https://github.com/fahranalam04-cmd/finrag-eval"><span class="r-name">FinRAG</span><span class="r-what">Hybrid retrieval over 57.6K financial passages: nDCG@10 from 0.250 to 0.421 on 648 held-out queries</span><span class="r-kind mono">src ↗</span></a>
+        </li>
+        <li data-track="data">
+          <a href="https://github.com/fahranalam04-cmd/nyc-demand-forecast"><span class="r-name">NYC demand forecast</span><span class="r-what">dbt, DuckDB and Dagster pipeline; a global LightGBM cuts WAPE 28% against seasonal naive over a 12-week backtest</span><span class="r-kind mono">src ↗</span></a>
+        </li>
+        <li data-track="data">
+          <a href="https://github.com/fahranalam04-cmd/support-intent-finetune"><span class="r-name">Intent routing</span><span class="r-what">TF-IDF vs zero-shot LLM vs full fine-tune vs LoRA on 77 intents (93.7% test accuracy), then ONNX INT8: 3.9× smaller, 5.7× faster on CPU</span><span class="r-kind mono">src ↗</span></a>
+        </li>
+        <li data-track="sys">
+          <a href="https://fahranalam04-cmd.github.io/miru/"><span class="r-name">Miru</span><span class="r-what">Manga-styled anime tracker and recommender on live AniList data, with shorthand search (jjk → Jujutsu Kaisen)</span><span class="r-kind mono">demo ↗</span></a>
+          <a class="r-src mono" href="https://github.com/fahranalam04-cmd/miru" aria-label="Miru source">src</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="method" class="method" aria-labelledby="method-title">
+    <div class="sec-head">
+      <p class="kicker mono">02 / Method</p>
+      <h2 id="method-title" class="display">Every claim comes with a way to <em>fail</em></h2>
+    </div>
+    <ol class="rules">
+      <li><span class="mono num">i</span><h3>A negative control</h3><p>Switch the protection off and show the damage. Without row locks all 50 wallets drift; with the SQL guard off, 19 of 32 attacks do damage.</p></li>
+      <li><span class="mono num">ii</span><h3>Planted bugs</h3><p>A checker only counts if it catches mistakes on purpose. Heartwood's simulator and Pendulum's fuzzer are both tested against bugs planted in the code.</p></li>
+      <li><span class="mono num">iii</span><h3>Test once</h3><p>Tune on a dev split, then touch the test set a single time. FinRAG and QueryPilot seal their test runs; the VALORANT model is scored on later matches than it trained on.</p></li>
+      <li><span class="mono num">iv</span><h3>Limits in writing</h3><p>Each README has a section on what the project does not do, and scripts fail the build when a quoted number drifts from its report.</p></li>
+    </ol>
+    <p class="aside">On tools: Pendulum and Heartwood were built by directing AI coding agents, and their READMEs say how. The problem choice, the acceptance tests, the controls and the checking of every number are the parts I own.</p>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="sec-head">
+      <p class="kicker mono">03 / About</p>
+      <h2 id="about-title" class="display">Fahran Alam</h2>
+    </div>
+    <div class="about-grid">
+      <p class="about-text">I study Information Systems at The University of Texas at Arlington and graduate in December 2027. I like problems where you can prove the answer: a broker that loses nothing when you kill it, a model that is honest about how much it knows. I'm looking for a Summer 2027 internship in software engineering or data science.</p>
+      <ol class="log mono" aria-label="Experience">
+        <li><time>Sep 2026 – now</time><span>Data Engineer Intern</span><em>Copart</em></li>
+        <li><time>Jun – Aug 2026</time><span>Data Science &amp; AI Intern</span><em>Inogen</em></li>
+        <li><time>Dec 2025 – Jun 2026</time><span>Undergraduate Researcher, AI/ML</span><em>UT Dallas</em></li>
+        <li><time>Dec 2027</time><span>B.S. Information Systems</span><em>UT Arlington</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="display"><span>Let's talk about a <em>Summer 2027</em> internship.</span></h2>
+    <p class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/fahran-alam/">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://github.com/fahranalam04-cmd">GitHub <span aria-hidden="true">↗</span></a>
+    </p>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <span>Static HTML, CSS and a little JavaScript on GitHub Pages.</span>
+  <span>© 2026 Fahran Alam</span>
+</footer>
+
+<div class="recorder mono" aria-hidden="false">
+  <span class="rec-label"><span class="rec" aria-hidden="true"></span>REC</span>
+  <span class="step" aria-hidden="true">step <b>0</b></span>
+  <div class="rail" role="slider" tabindex="0" aria-label="Page position. Drag or use arrow keys to scroll." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="fill"></span>
+    <span class="ticks" aria-hidden="true"></span>
+    <span class="knob" aria-hidden="true"></span>
+  </div>
+  <span class="drag-hint" aria-hidden="true">← drag to rewind</span>
+</div>
+
+<script src="main.js" defer></script>
+</body>
+</html>
