@@ -42,7 +42,7 @@
     <div class="hero-inner">
       <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>Recording · Seeking Summer 2027 SWE &amp; data science internships</p>
       <h1 id="hero-title" class="display">
-        <span class="line"><span class="w">I build systems</span> <span class="w">you can</span> <em class="w rewind" aria-label="rewind"><span aria-hidden="true">rewind</span></em><span class="w">,</span></span>
+        <span class="line"><span class="w">I build systems</span> <span class="w">you can</span> <em class="w rewind"><span class="sr">rewind</span><span aria-hidden="true">rewind</span></em><span class="w">,</span></span>
         <span class="line"><span class="w">and models</span> <span class="w">you can</span> <em class="w check">check<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 40 4, 70 22, 110 12 S 170 6, 198 10"/></svg></em><span class="w">.</span></span>
       </h1>
       <p class="lede">Information Systems at UT Arlington, graduating Dec 2027. I work on backend and distributed systems and on machine learning, and every project ships with the tests, benchmarks or held-out results behind what it claims.</p>
@@ -129,7 +129,7 @@
         <p class="pitch">A Stripe-style payments ledger API that survives retries, crashes and concurrent transfers without moving money twice.</p>
         <ul class="metrics mono">
           <li><b data-count="30000">30,000</b><span>concurrent transfers with every balance exact</span></li>
-          <li><b data-count="0">0</b><span>duplicate charges in 100 crash-injected requests (32 without idempotency keys)</span></li>
+          <li><b data-count="0">0</b><span>duplicate charges across 100 retried payments, 83 of them hit by a server kill (32 duplicates with idempotency keys off)</span></li>
         </ul>
         <p class="note"><b>How it's checked.</b> Every guarantee runs next to a negative control: the same workload with the protection switched off.</p>
         <p class="note dim"><b>Limits.</b> One PostgreSQL on one laptop; two-legged transfers only.</p>
@@ -242,9 +242,9 @@
       <li><span class="mono num">i</span><h3>A negative control</h3><p>Switch the protection off and show the damage. Without row locks all 50 wallets drift; with the SQL guard off, 19 of 32 attacks do damage.</p></li>
       <li><span class="mono num">ii</span><h3>Planted bugs</h3><p>A checker only counts if it catches mistakes on purpose. Heartwood's simulator and Pendulum's fuzzer are both tested against bugs planted in the code.</p></li>
       <li><span class="mono num">iii</span><h3>Test once</h3><p>Tune on a dev split, then touch the test set a single time. FinRAG and QueryPilot seal their test runs; the VALORANT model is scored on later matches than it trained on.</p></li>
-      <li><span class="mono num">iv</span><h3>Limits in writing</h3><p>Each README has a section on what the project does not do, and scripts fail the build when a quoted number drifts from its report.</p></li>
+      <li><span class="mono num">iv</span><h3>Limits in writing</h3><p>The READMEs say plainly what each project does not do. In Pendulum and Heartwood, a script fails the build when a quoted number drifts from its report.</p></li>
     </ol>
-    <p class="aside">On tools: Pendulum and Heartwood were built by directing AI coding agents, and their READMEs say how. The problem choice, the acceptance tests, the controls and the checking of every number are the parts I own.</p>
+    <p class="aside">On tools: several of these projects were built by directing AI coding agents. The Pendulum and Heartwood READMEs explain how.</p>
   </section>
 
   <section id="about" class="about" aria-labelledby="about-title">
@@ -273,7 +273,7 @@
 </main>
 
 <footer class="foot mono">
-  <span>Static HTML, CSS and a little JavaScript on GitHub Pages.</span>
+  <span>Static HTML, CSS and a little JavaScript on GitHub Pages. The VALORANT project is not affiliated with or endorsed by Riot Games.</span>
   <span>© 2026 Fahran Alam</span>
 </footer>
 

@@ -6,7 +6,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
   /* ---------- "rewind": split into letters that assemble right-to-left ---------- */
-  const rw = $('.rewind > span');
+  const rw = $('.rewind > span[aria-hidden]');
   if (rw) {
     const letters = rw.textContent.split('');
     rw.textContent = '';
@@ -109,7 +109,7 @@
         if (crossing) e.hot = 1;
         e.hot *= 0.96;
         const past = e.x + e.w < px; // left of the playhead = already executed
-        const a = past ? 0.32 : 0.14;
+        const a = past ? 0.42 : 0.2;
         ctx.fillStyle = e.hot > 0.05 ? `rgba(255,106,43,${0.35 + e.hot * 0.6})` : `rgba(239,233,220,${a})`;
         ctx.fillRect(e.x, y - 3, e.w, 6);
         if (e.link >= 0) {
@@ -143,8 +143,8 @@
 
       // fade the left side so the headline stays readable
       const fade = ctx.createLinearGradient(0, 0, W * 0.75, 0);
-      fade.addColorStop(0, 'rgba(13,12,10,0.94)');
-      fade.addColorStop(0.55, 'rgba(13,12,10,0.6)');
+      fade.addColorStop(0, 'rgba(13,12,10,0.9)');
+      fade.addColorStop(0.55, 'rgba(13,12,10,0.45)');
       fade.addColorStop(1, 'rgba(13,12,10,0)');
       ctx.fillStyle = fade;
       ctx.fillRect(0, 0, W, H);
