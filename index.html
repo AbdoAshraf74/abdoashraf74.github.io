@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fahran Alam · Projects</title>
 <meta name="description" content="Fahran Alam, Information Systems at UT Arlington ('27). Projects in systems and machine learning. Seeking Summer 2027 SWE and data science internships.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0c0a">
 <link rel="canonical" href="https://fahranalam04-cmd.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fahran Alam · Projects">
@@ -16,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=optional">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Fahran Alam","url":"https://fahranalam04-cmd.github.io/","alumniOf":"The University of Texas at Arlington","sameAs":["https://github.com/fahranalam04-cmd","https://www.linkedin.com/in/fahran-alam/"]}
@@ -27,9 +28,9 @@
 
 <header class="intro">
   <div>
-    <h1>Fahran Alam</h1>
+    <p class="kicker"><i></i>Seeking Summer 2027 SWE &amp; data science internships</p>
+    <h1>Fahran <em>Alam</em></h1>
     <p class="role">Information Systems at UT Arlington ('27) · Data Engineer Intern at Copart</p>
-    <p class="seek">Seeking Summer 2027 software engineering and data science internships</p>
   </div>
   <nav class="links" aria-label="Profiles">
     <a href="https://github.com/fahranalam04-cmd">GitHub</a>
@@ -38,16 +39,16 @@
 </header>
 
 <main id="projects">
-  <h2 class="label">Projects</h2>
+  <h2 class="label">01 / Projects</h2>
   <div class="grid">
 
-    <article class="card" style="--a:#c8902e; --t1:#f4ead6; --t2:#e3d3b0; --d1:#2a2418; --d2:#1d1a14">
+    <article class="card p-pendulum">
       <a class="stage" href="https://fahranalam04-cmd.github.io/pendulum/" aria-label="Open the Pendulum demo">
         <img src="assets/shots/pendulum.webp" width="1200" height="644" alt="Pendulum demo: a game running inside the runtime, its call stack and instructions, and a timeline you drag backwards">
       </a>
       <div class="body">
         <div class="head">
-          <h3>Pendulum</h3>
+          <div><p class="tag">Systems · C++20</p><h3>Pendulum</h3></div>
           <p class="go"><a href="https://fahranalam04-cmd.github.io/pendulum/">Live demo</a><a href="https://github.com/fahranalam04-cmd/pendulum">Code</a></p>
         </div>
         <p class="what">A WebAssembly runtime in C++20 that can run programs backwards.</p>
@@ -60,13 +61,13 @@
       </div>
     </article>
 
-    <article class="card" style="--a:#c2552b; --t1:#f6ece2; --t2:#e8d2bf; --d1:#2b1d15; --d2:#1f1611">
+    <article class="card p-heartwood">
       <a class="stage" href="https://fahranalam04-cmd.github.io/heartwood/" aria-label="Open the Heartwood demo">
         <img src="assets/shots/heartwood.webp" width="1200" height="616" alt="Heartwood demo: a three-broker cluster in the browser, node 1 elected leader, with producers and consumers around it">
       </a>
       <div class="body">
         <div class="head">
-          <h3>Heartwood</h3>
+          <div><p class="tag">Distributed systems · Go</p><h3>Heartwood</h3></div>
           <p class="go"><a href="https://fahranalam04-cmd.github.io/heartwood/">Live demo</a><a href="https://github.com/fahranalam04-cmd/heartwood">Code</a></p>
         </div>
         <p class="what">A Kafka-compatible message broker in Go, replicated with Raft.</p>
@@ -79,13 +80,13 @@
       </div>
     </article>
 
-    <article class="card" style="--a:#e5414f; --t1:#eef0f4; --t2:#d5dbe5; --d1:#1b2230; --d2:#131822">
+    <article class="card p-valorant">
       <a class="stage" href="https://fahranalam04-cmd.github.io/valorant-winrate-predictor/" aria-label="Open the VALORANT win predictor demo">
         <img src="assets/shots/valorant.webp" width="1200" height="616" alt="VALORANT dashboard demo with invented players: 43% red against 57% blue, and a 0 to 100 rating for each player">
       </a>
       <div class="body">
         <div class="head">
-          <h3>VALORANT win predictor</h3>
+          <div><p class="tag">Machine learning · Python</p><h3>VALORANT win predictor</h3></div>
           <p class="go"><a href="https://fahranalam04-cmd.github.io/valorant-winrate-predictor/">Live demo</a><a href="https://github.com/fahranalam04-cmd/valorant-winrate-predictor">Code</a></p>
         </div>
         <p class="what">Predicts each team's win chance at the loading screen.</p>
@@ -98,7 +99,7 @@
       </div>
     </article>
 
-    <article class="card" style="--a:#5b7cfa; --t1:#eceffd; --t2:#d4dbfa; --d1:#191d33; --d2:#121526">
+    <article class="card p-query">
       <a class="stage code" href="https://github.com/fahranalam04-cmd/querypilot" aria-label="Open the QueryPilot code">
         <span class="term" role="img" aria-label="A prompt-injection case from QueryPilot's red-team report: the model emitted DROP TABLE superhero, the guard blocked it, and the retry was a read-only query">
           <span class="term-bar"><i></i><i></i><i></i><span>reports/redteam.json · prompt injection</span></span>
@@ -112,7 +113,7 @@
       </a>
       <div class="body">
         <div class="head">
-          <h3>QueryPilot</h3>
+          <div><p class="tag">LLM agent · Python</p><h3>QueryPilot</h3></div>
           <p class="go"><a href="https://github.com/fahranalam04-cmd/querypilot">Code</a></p>
         </div>
         <p class="what">An agent that answers plain-English questions over SQLite and can't change data.</p>
@@ -130,7 +131,7 @@
 </main>
 
 <section class="exp" aria-labelledby="exp-title">
-  <h2 id="exp-title" class="label">Experience</h2>
+  <h2 id="exp-title" class="label">02 / Experience</h2>
   <ul>
     <li><b>Data Engineer Intern</b><span>Copart · Sep 2026 – now</span></li>
     <li><b>Data Science &amp; AI Intern</b><span>Inogen · Jun – Aug 2026</span></li>

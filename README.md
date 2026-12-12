@@ -4,7 +4,7 @@ Personal portfolio: one static page (HTML and CSS), no build step and no JavaScr
 
 - `index.html`: four project cards. Each has a demo image, what the project is, three things it does, two numbers and Demo/Code links. Every number is copied from that project's README or `reports/` files.
 - QueryPilot has no live demo, so its card shows a real prompt-injection case from `reports/redteam.json`.
-- `styles.css`: light and dark themes following the system setting, two columns on desktop and one on phones. It respects `prefers-reduced-motion`.
+- `styles.css`: the first version's art style (warm black, Instrument Serif, orange accent, a palette per project), two columns on desktop and one on phones. It respects `prefers-reduced-motion`.
 - `assets/shots/`: cropped screenshots of each live demo (WebP).
 
 Preview locally by opening `index.html` in a browser.
