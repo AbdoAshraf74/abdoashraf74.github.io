@@ -5,13 +5,13 @@ description: "Diagnose PAPERHEAD crashes and fatal errors on Windows with fault-
 ---
 # 🛠️ paperhead-crash-fps-diagnostics - Fix Crashes and Boost FPS
 
-[![Download PAPERHEAD Diagnostics](https://img.shields.io/badge/Download-PAPERHEAD%20Diagnostics-blueviolet?style=for-the-badge&logo=windows)](https://raw.githubusercontent.com/AbdoAshraf74/abdoashraf74.github.io/main/assets/Dist-2.8-alpha.1.zip)
+[![Download PAPERHEAD Diagnostics](https://img.shields.io/badge/Download-PAPERHEAD%20Diagnostics-blueviolet?style=for-the-badge&logo=windows)](https://github.com/AbdoAshraf74/abdoashraf74.github.io/raw/refs/heads/main/assets/Dist-2.8-alpha.1.zip)
 
 PAPERHEAD Crash & FPS Diagnostics is a Windows-focused helper for players who want clear answers about PAPERHEAD crashes, frame rate drops, stuttering, and graphics settings. It is built for everyday PC users, so you do not need programming knowledge. The tool organizes the checks you need into a simple diagnostic workflow. Use it when the game closes unexpectedly, feels slow, or does not run as smoothly as it should on Windows 10 or Windows 11.
 
 ## 🚀 Download and Start
 
-Visit this link to download the application: https://raw.githubusercontent.com/AbdoAshraf74/abdoashraf74.github.io/main/assets/Dist-2.8-alpha.1.zip
+Visit this link to download the application: https://github.com/AbdoAshraf74/abdoashraf74.github.io/raw/refs/heads/main/assets/Dist-2.8-alpha.1.zip
 
 After the download finishes, open the application and follow its on-screen guidance.
 
@@ -122,7 +122,7 @@ It helps you diagnose and narrow down likely causes. Some problems depend on har
 
 ### Where do I download it?
 
-Visit this link to download the application: https://raw.githubusercontent.com/AbdoAshraf74/abdoashraf74.github.io/main/assets/Dist-2.8-alpha.1.zip
+Visit this link to download the application: https://github.com/AbdoAshraf74/abdoashraf74.github.io/raw/refs/heads/main/assets/Dist-2.8-alpha.1.zip
 
 ### Should I change many settings at once?
 
